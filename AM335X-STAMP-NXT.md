@@ -257,16 +257,17 @@ In order to use built in eMMC as rootfs location, first it has to flashed. The i
     U-Boot# reset 
 
 
+- - - 
 #  **Frequently Asked Questions**
 
-1. How to set a custom MAC address to the Ethernet PHY on AM335x based SOMs?
+1. How to set a custom MAC address to the Ethernet PHY on AM335x based SOMs❓ 
 > Ans: Assume the MAC to be set is f0:ee:f1:54:35:09. You can set a custom MAC by executing the following command from the console
 >     root@versa-nxt:~# fw_setenv ethaddr f0:ee:f1:54:35:09  
 
-2. If we don't plan to use the SD card slot on our custom board based on VERSA SOM, is there another way to flash the generated image into eMMC?
+2. If we don't plan to use the SD card slot on our custom board based on VERSA SOM, is there another way to flash the generated image into eMMC❓ 
 > Ans: Yes, please refer to the _**Flashing Image from Ethernet**_ section on this page.
 
-3. How to remove Linux kernel messages during booting (quiet boot)?
+3. How to remove Linux kernel messages during booting (quiet boot)❓ 
 > Ans: Running the following command will remove all kernel-related messages other than errors from the console.
 >  
 >     root@versa-nxt:~# fw_setenv optargs quiet 
@@ -275,7 +276,8 @@ In order to use built in eMMC as rootfs location, first it has to flashed. The i
 >  
 >     root@versa-nxt:~# fw_setenv optargs 
 
-4. How to change bootdelay in u-boot?
+4. How to change bootdelay in u-boot❓ 
 > Ans: The default bootdelay in u-boot is 3 seconds, One can remove the delay , (i.e., set it to 0) by executing:
 >
 >     root@versa-nxt:~# fw_setenv bootdelay 0
+- - -
