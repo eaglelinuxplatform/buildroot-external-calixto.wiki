@@ -262,6 +262,7 @@ In order to use built in eMMC as rootfs location, first it has to flashed. The i
 
 1. How to set a custom MAC address to the Ethernet PHY on AM335x based SOMs❓ 
 > Ans: Assume the MAC to be set is f0:ee:f1:54:35:09. You can set a custom MAC by executing the following command from the console
+>
 >     root@versa-nxt:~# fw_setenv ethaddr f0:ee:f1:54:35:09  
 
 2. If we don't plan to use the SD card slot on our custom board based on VERSA SOM, is there another way to flash the generated image into eMMC❓ 
