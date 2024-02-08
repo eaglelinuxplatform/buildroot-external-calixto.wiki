@@ -46,6 +46,7 @@
 ## **Output Image Location**
 
 The Images for AM335X-VERSA-NXT SOM will be in following directory
+
 **calixto-images/am335x-versa-nxt{DDR}/SD_Card**                    #{DDR} Values ---> 256, 512, 1024
 
 ## **Booting**
