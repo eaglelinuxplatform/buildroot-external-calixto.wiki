@@ -28,7 +28,7 @@
    >Now run the script file to install basic packages required for building the images.
 
    >[!Note]
-   This script was tested for Ubuntu 18.04.You may have to manually install packages if Ubuntu 18.04 is not your distribution
+   This script was tested for Ubuntu 18.04. You may have to manually install packages if Ubuntu 18.04 is not your distribution
    
     $ sudo ./install_prerequisites.sh 
     $ cd ..
@@ -46,6 +46,7 @@
 ## **Output Image Location**
 
 The Images for Versa with DDR 256 SOM will be in following directory
+
 **calixto-images/versa256/buildroot-image**
 
 ## **Booting**
