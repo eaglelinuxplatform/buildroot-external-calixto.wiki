@@ -1,6 +1,6 @@
 ## **Host System Requirements** 
 
-> Host machine running a GNU/Linux OS preferably Ubuntu 18.04 
+Host machine 💻 running a GNU/Linux OS preferably Ubuntu 18.04 
 
 > Please ensure you have git installed in your host machine
 
@@ -37,11 +37,11 @@
 
 > Building sample image using default defconfigs provided by calixto. Select the defconfig file according to DDR size
 >   
->  - am335x-stamp-nxt256_defconfig   --> 256MB DDR3
+>  - am335x-stamp-nxt256_defconfig    --> **256MB** DDR3
 >   
->  - am335x-stamp-nxt512_defconfig   --> 512MB DDR3
+>  - am335x-stamp-nxt512_defconfig    --> **512MB** DDR3
 >   
->  - am335x-stamp-nxt1024_defconfig   --> 102MB DDR3
+>  - am335x-stamp-nxt1024_defconfig   --> **102MB** DDR3
 
     $ make BR2_EXTERNAL=$PWD/buildroot-external-calixto -C $PWD/buildroot O=$PWD/buildroot-outputs/output-am335x-stamp-nxt AM335X_STAMP_NXT_DEFCONFIG
 
@@ -56,8 +56,8 @@
 ## **Output Image Location**
 
 > The Images for am335x stamp SOM will be in following directory
-  
-> calixto-images/am335x-stamp-nxt
+>  
+> **calixto-images/am335x-stamp-nxt**
 
 ## **Booting**
 
@@ -183,7 +183,7 @@ In order to use built in eMMC as rootfs location, first it has to flashed. The i
 
 ## **Configuring Kernel**
 
-> Please go through **board/calixto/versa-nxt/docs/Calixto-AM335x-VERSA-SOM-Data_Manual-V07.pdf** for mapping SOM pin numbers to processor pins. Then, According to your need add and/or remove device tree entries from default device tree source file. [TI Pin Mux tool](https://dev.ti.com/pinmux/app.html) can be used for generating dts entry for pins 
+> Please go through _**board/calixto/versa-nxt/docs/Calixto-AM335x-VERSA-SOM-Data_Manual-V07.pdf**_ for mapping SOM pin numbers to processor pins. Then, According to your need add and/or remove device tree entries from default device tree source file. [TI Pin Mux tool](https://dev.ti.com/pinmux/app.html) can be used for generating dts entry for pins 
 
     $ gedit board/calixto/versa-nxt/linux-calixto_4.1.18/ddr256/am335x-calixto-nxt.dts
 
@@ -273,7 +273,7 @@ In order to use built in eMMC as rootfs location, first it has to flashed. The i
 >  
 >     root@versa-nxt:~# fw_setenv optargs quiet 
 > 
-  Please run the following command from console to enable it.
+>Please run the following command from console to enable it.
 >  
 >     root@versa-nxt:~# fw_setenv optargs 
 
