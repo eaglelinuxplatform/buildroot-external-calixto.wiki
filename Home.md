@@ -9,12 +9,14 @@ This Wiki Page will guide you through the following:
 - Booting the image from different interfaces such as NAND, SD card, or eMMC.
 - Building applications for the Calixto SOM.
 
+> [!IMPORTANT]
 Currently, Calixto supports the following System-on-Modules (SOMs) on on buildroot
 
 - [AM335X STAMP NXT](https://github.com/eaglelinuxplatform/buildroot-external-calixto/wiki/AM335X-STAMP-NXT)
 - [AM335X VERSA NXT](https://github.com/eaglelinuxplatform/buildroot-external-calixto/wiki/AM335X-VERSA-NXT)
 - [IMX6ULL VERSA](https://github.com/eaglelinuxplatform/buildroot-external-calixto/wiki/IMX6ULL-VERSA)
 
+> [!TIP]
 Visit the website to explore all the features of our products:
 
 - [Calixto Products](http://www.calixtosystems.com/products/)
