@@ -1,24 +1,27 @@
 # **Introduction** 
+- - -
+Calixto System's optimal System-on-Modules (SOMs) serve as the ideal "brain" for customer product development. The careful selection of processors, the availability of extensive interfaces, and an optimized design contribute to the scalability and affordability of our SOMs.
+- - -
 
-  Calixto System’s optimum SOM's are ideal “Brain” for customer’s product development. Right processor selection, availability of extensive interfaces and optimum design makes our SOM scalable and yet affordable.
+This Wiki Page will guide you through the following: 
 
-This Wiki Page will guide you to 
+- Creating an image on buildroot buildsystem.
+- Booting the image from different interfaces such as NAND, SD card, or eMMC.
+- Building applications for the Calixto SOM.
 
-* create an image on buildroot buildsystem
-* boot the image from different interfaces nand,sd card or emmc
-* build applications for Calixto SOM
+Currently, Calixto supports the following System-on-Modules (SOMs) on on buildroot
 
-At present , following system on modules are supported by Calixto on buildroot
+- [AM335X STAMP NXT](https://github.com/eaglelinuxplatform/buildroot-external-calixto/wiki/AM335X-STAMP-NXT)
+- [AM335X VERSA NXT](https://github.com/eaglelinuxplatform/buildroot-external-calixto/wiki/AM335X-VERSA-NXT)
+- [IMX6ULL VERSA](https://github.com/eaglelinuxplatform/buildroot-external-calixto/wiki/IMX6ULL-VERSA)
 
-* [AM335X STAMP NXT](https://bitbucket.org/calixtolinuxplatform/buildroot-external-calixto/wiki/am335x-stamp-nxt)
-* [AM335X VERSA NXT](https://bitbucket.org/calixtolinuxplatform/buildroot-external-calixto/wiki/am335x-versa-nxt)
-* [IMX6ULL VERSA](https://bitbucket.org/calixtolinuxplatform/buildroot-external-calixto/wiki/imx6ull-versa)
+Visit the website to explore all the features of our products:
 
-Go to the website and check all of the product's features
+- [Calixto Products](http://www.calixtosystems.com/products/)
 
-* [Calixto Products](http://www.calixtosystems.com/products/)
+> [!TIP]
+Visit the wiki for more information: 
 
+- [Calixto Buildroot Wiki](https://bitbucket.org/calixtolinuxplatform/calixto-am335x-debian/wiki/calixto-debian-wiki)
 
-Go to the wiki 
-
-* [Calixto Buildroot Wiki](https://bitbucket.org/calixtolinuxplatform/calixto-am335x-debian/wiki/calixto-debian-wiki)
+- - - 
