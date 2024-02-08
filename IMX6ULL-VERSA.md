@@ -1,6 +1,6 @@
-## **Host System Requirements** ##
+## **Host System Requirements**
 
-   Host machine running a GNU/Linux OS preferably Ubuntu 18.04 
+   Host machine 💻  running a GNU/Linux OS preferably Ubuntu 18.04 
 
    >Please ensure you have git installed in your host machine
 
@@ -27,12 +27,13 @@
 
    >Now run the script file to install basic packages required for building the images.
 
-   >Note : this script was tested for Ubuntu 18.04.You may have to manually install packages if Ubuntu 18.04 is not your distribution
+   >[!Note]
+   This script was tested for Ubuntu 18.04.You may have to manually install packages if Ubuntu 18.04 is not your distribution
    
     $ sudo ./install_prerequisites.sh 
     $ cd ..
     
-## **Building** ##
+## **Building**
 
    >Building sample image,
 
@@ -42,14 +43,14 @@
     $ make clean
     $ make
 
-## **Output Image Location** ##
+## **Output Image Location**
 
-The Images for Versa with ddr 256 SOM will be in following directory
-calixto-images/versa256/buildroot-image
+The Images for Versa with DDR 256 SOM will be in following directory
+**calixto-images/versa256/buildroot-image**
 
-## **Booting** ##
+## **Booting**
 
-### SD Card ###
+### SD Card
 
    >First check whether following files are in the output directory
 >
@@ -63,8 +64,7 @@ calixto-images/versa256/buildroot-image
     $ ls calixto-images/versa256/buildroot-image/SD_Card/
     
 
-   >Insert SD Card in to the host system and prepare sd card
-
+   >Insert SD Card in to the host system and prepare SD card
 
 
     $ cd calixto-images/versa256/buildroot-image/SD_Card
@@ -73,13 +73,12 @@ calixto-images/versa256/buildroot-image
 
    >Now insert the same SD Card to the slot in the board,power on
 
-### eMMC ###
+### eMMC
 
-Inorder to use built in eMMC as rootfs location,first it has to flashed.The image can either be flashed after booting from SD Card.In situation where one doesnt have SD Card slot built in to their custom board,the image also can be flashed through ethernet
+In order to use built in eMMC as rootfs location, first it has to flashed. The image can either be flashed after booting from SD Card. In situation where one doesn't have SD Card slot built in to their custom board, the image also can be flashed through ethernet.
 
 * Flashing Image from SD Card
-> Boot from SD Card as described in the previous section.
-> Then run following script in the target board.
+> Boot from SD Card as described in the previous section. Then run following script in the target board.
 >
 >     root@versa-nxt:~# cd /etc/
 >     root@versa-nxt:/etc# ./flash_emmc.sh
@@ -123,7 +122,7 @@ Inorder to use built in eMMC as rootfs location,first it has to flashed.The imag
 > * After completion of flashing restart the board
 >
 
-### NFS ###
+### NFS
 
 > * On target set to boot from ethernet for flashing
 > >
@@ -168,9 +167,9 @@ Inorder to use built in eMMC as rootfs location,first it has to flashed.The imag
 >
 
 
-## **Configuring Kernel** ##
+## **Configuring Kernel**
 
-   >Please go through *board/calixto/versa-nxt/docs/Calixto-AM335x-VERSA-SOM-Data_Manual-V07.pdf* for mapping SOM pin numbers to processor pins.Then,According to your need add and/or remove device tree entries from default device tree source file.[TI Pin Mux tool](https://dev.ti.com/pinmux/app.html) can be used for generating dts entry for pins 
+   >Please go through _**board/calixto/versa-nxt/docs/Calixto-AM335x-VERSA-SOM-Data_Manual-V07.pdf**_ for mapping SOM pin numbers to processor pins.Then,According to your need add and/or remove device tree entries from default device tree source file. [TI Pin Mux tool](https://dev.ti.com/pinmux/app.html) can be used for generating dts entry for pins 
 
     $ gedit board/calixto/versa-nxt/linux-calixto_4.1.18/ddr256/am335x-calixto-nxt.dts
 
@@ -199,7 +198,7 @@ Inorder to use built in eMMC as rootfs location,first it has to flashed.The imag
 ## **Building Applications** ##
 
    >Before starting to build set cross compiler definitions  
-   > For setting cross compiler path, change buildroot_path variable in buildroot/board/calixto/am335x/compiler_settings.sh   
+   >For setting cross compiler path, change buildroot_path variable in buildroot/board/calixto/am335x/compiler_settings.sh   
    >For eg   buildroot_path=/home/user to  buildroot_path=/home/sooraj/project/ 
    >Now source the script
 
@@ -212,12 +211,13 @@ Inorder to use built in eMMC as rootfs location,first it has to flashed.The imag
    
    >post build script will be in board/calixto/versa-nxt/post-build.sh
 
-Note:- Please go through sample applications in the below repository
+>[!Note]
+Please go through sample applications in the below repository
 
      $ git clone https://calixtolinuxplatform@bitbucket.org/calixtolinuxplatform/linux-sampleapps.git
   
-## **Updating Bootloader** ##
-   >Calixto Versa SOMs are preloaded with latest u-boot.Calixto may do some feature enhancement in u-boot.To  use the latest version of u-boot,
+## **Updating Bootloader**
+   >Calixto Versa SOMs are preloaded with latest u-boot. Calixto may do some feature enhancement in u-boot. To  use the latest version of u-boot,
 
    >On target set to boot from SD card and set bootdelay so that we can get into u-boot prompt
 
@@ -243,25 +243,28 @@ Note:- Please go through sample applications in the below repository
     U-Boot# reset 
 
 
-# **Frequently Asked Questions**
-1. How to set custom MAC address to ethernet PHY on AM335x based SOMs?
-> Ans:Assume the MAC to be set is f0:ee:f1:54:35:09.You can set custom MAC by executing following command from console.
+- - - 
+#  **Frequently Asked Questions**
+
+1. How to set a custom MAC address to the Ethernet PHY on AM335x based SOMs❓ 
+> Ans: Assume the MAC to be set is f0:ee:f1:54:35:09. You can set a custom MAC by executing the following command from the console
 >
 >     root@versa-nxt:~# fw_setenv ethaddr f0:ee:f1:54:35:09  
 
+2. If we don't plan to use the SD card slot on our custom board based on VERSA SOM, is there another way to flash the generated image into eMMC❓ 
+> Ans: Yes, please refer to the _**Flashing Image from Ethernet**_ section on this page.
 
-2. If we don't plan to use sd card slot in our custom board based on VERSA SOM.Is there another way to flash the generated image into eMMC?
-> Ans:Yes,please refer ***Flashing Image from Ethernet*** section in this page
-
-3. How to remove linux kernel messages during booting (quiet boot)?
-> Ans:Running following command will remove all kernel related messages other than errors from the console.
+3. How to remove Linux kernel messages during booting (quiet boot)❓ 
+> Ans: Running the following command will remove all kernel-related messages other than errors from the console.
 >  
->     root@versa-nxt:~# fw_setenv optargs quiet  
-Please run the following command from console to renable it.
+>     root@versa-nxt:~# fw_setenv optargs quiet 
+> 
+>Please run the following command from console to enable it.
 >  
 >     root@versa-nxt:~# fw_setenv optargs 
 
-4. How to change bootdelay in u-boot?
-> Ans:The default bootdelay in u-boot is 3 seconds,one can remove the delay , (i.e set it to 0) by 
-> 
+4. How to change bootdelay in u-boot❓ 
+> Ans: The default bootdelay in u-boot is 3 seconds, One can remove the delay , (i.e., set it to 0) by executing:
+>
 >     root@versa-nxt:~# fw_setenv bootdelay 0
+- - -
