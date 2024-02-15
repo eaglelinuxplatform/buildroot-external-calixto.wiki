@@ -1,6 +1,6 @@
-## **Host System Requirements**
+## 1. **Host System Requirements**
 
-   Host machine 💻  running a GNU/Linux OS preferably Ubuntu 20.04 
+   Host machine running a GNU/Linux OS preferably Ubuntu 20.04 
 
    >Please ensure you have git installed in your host machine
 
@@ -27,13 +27,14 @@
 
    >Now run the script file to install basic packages required for building the images.
 
-   >[!Note] 
+   >[!Note]
+   > 
    >This script was tested for Ubuntu 20.04.You may have to manually install packages if Ubuntu 20.04 is not your distribution
    
     $ sudo ./install_prerequisites.sh 
     $ cd ..
     
-## **Building**
+## 2. **Building**
 
    >Building sample image,
 
@@ -43,23 +44,25 @@
     $ make clean
     $ make
 
-## **Output Image Location**
+## 3. **Output Image Location**
 
 The Images for AM335X-VERSA-NXT SOM will be in following directory
 
 **calixto-images/am335x-versa-nxt{DDR}/SD_Card**                    #{DDR} Values ---> 256, 512, 1024
 
-## **Booting**
+## 4. **Booting**
 
-### SD Card
+### 4.1 SD Card
 
    >First check whether following files are in the output directory
->
-> * create-sdcard-boot.sh
-> * MLO
-> * MLO.byteswap
-> * u-boot.img
-> * rootfs.tar
+
+   > [!important]
+   >
+   >  * create-sdcard-boot.sh
+   >  * MLO
+   >  * MLO.byteswap
+   >  * u-boot.img
+   >  * rootfs.tar
 
 
     $ ls calixto-images/versa256/buildroot-image/SD_Card/
@@ -67,17 +70,15 @@ The Images for AM335X-VERSA-NXT SOM will be in following directory
 
    >Insert SD Card in to the host system and prepare sd card
 
-
-
     $ cd calixto-images/versa256/buildroot-image/SD_Card
     $ ./create-sdcard-boot.sh
     $ cd -
 
    >Now insert the same SD Card to the slot in the board, power ON
 
-### eMMC
+### 4.2 eMMC
 
-In order to use built in eMMC as rootfs location, first it has to flashed. The image can either be flashed after booting from SD Card. In situation where one doesn't have SD Card slot built in to their custom board, the image also can be flashed through ethernet.
+In order to use built in eMMC as rootfs location, first it has to flashed. The image can either be flashed after booting from SD Card. In situation where one doesn't have SD Card slot built in to their custom board, the image also can be flashed through Ethernet.
 
 * Flashing Image from SD Card
 > Boot from SD Card as described in the previous section.
@@ -88,7 +89,7 @@ In order to use built in eMMC as rootfs location, first it has to flashed. The i
 >
 > After completion of flashing,Power off,Remove SD Card and Power On
 
-## **Configuring Kernel**
+## 5. **Configuring Kernel**
 
    >Please go through _**board/calixto/versa-nxt/docs/Calixto-AM335x-VERSA-SOM-Data_Manual-V07.pdf**_ for mapping SOM pin numbers to processor pins.Then,According to your need add and/or remove device tree entries from default device tree source file. [TI Pin Mux tool (https://dev.ti.com/pinmux/app.html) can be used for generating dts entry for pins 
 
@@ -104,7 +105,7 @@ In order to use built in eMMC as rootfs location, first it has to flashed. The i
 
     $  cp output/build/linux-4.1.18/.config board/calixto/versa-nxt/linux-calixto_4.1.18/calixto_nxt_linux_defconfig
 
-## **Configuring rootfs**
+## 6. **Configuring rootfs**
 
    >First build image with your customization using menuconfig
 
@@ -115,8 +116,7 @@ In order to use built in eMMC as rootfs location, first it has to flashed. The i
 
     $ cp .config configs/custom_imagename_defconfig
 
-
-## **Building Applications**
+## 7. **Building Applications**
 
    >Before starting to build set cross compiler definitions  
    >For setting cross compiler path, change buildroot_path variable in buildroot/board/calixto/am335x/compiler_settings.sh   
@@ -133,11 +133,13 @@ In order to use built in eMMC as rootfs location, first it has to flashed. The i
    >post build script will be in board/calixto/versa-nxt/post-build.sh
 
 > [!Note]
-Please go through sample applications in the below repository
+>
+>Please go through sample applications in the below repository
 
      $ git clone https://calixtolinuxplatform@bitbucket.org/calixtolinuxplatform/linux-sampleapps.git
   
-## **Updating Bootloader**
+## 8. **Updating Bootloader**
+
    >Calixto Versa SOMs are preloaded with latest u-boot. Calixto may do some feature enhancement in u-boot. To  use the latest version of u-boot,
 
    >On target set to boot from SD card and set bootdelay so that we can get into u-boot prompt
@@ -164,7 +166,7 @@ Please go through sample applications in the below repository
     U-Boot# reset 
 
 - - - 
-#  **Frequently Asked Questions**
+## 9. **Frequently Asked Questions**
 
 1. How to set a custom MAC address to the Ethernet PHY on AM335x based SOMs❓ 
 > Ans: Assume the MAC to be set is f0:ee:f1:54:35:09. You can set a custom MAC by executing the following command from the console
