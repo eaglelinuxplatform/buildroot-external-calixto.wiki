@@ -264,7 +264,7 @@ The Images for Versa with DDR 256 SOM will be in following directory:
 
 
 - - - 
-#  **Frequently Asked Questions**
+# 9.  **Frequently Asked Questions**
 
 1. How to set a custom MAC address to the Ethernet PHY on AM335x based SOMs❓ 
 > Ans: Assume the MAC to be set is f0:ee:f1:54:35:09. You can set a custom MAC by executing the following command from the console.
