@@ -6,7 +6,7 @@ Calixto System's optimal System-on-Modules (SOMs) serve as the ideal "brain" for
 This Wiki Page will guide you through the following: 
 
 - Creating an image on buildroot buildsystem.
-- Booting the image from different interfaces such as NAND, SD card, or eMMC.
+- Booting the image from different interfaces such as SD card, or eMMC.
 - Building applications for the Calixto SOM.
 
 
